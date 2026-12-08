@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GOLDIX — Tap • Collect • Play</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--navy:#07172d;--panel:#102746;--gold:#e6bd58;--gold2:#fff0b2;--blue:#2868ad;--muted:#aab8ca}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#17385d 0,var(--navy) 55%);color:#fff;font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{max-width:480px;margin:auto;padding:22px 18px 36px}.top{display:flex;justify-content:space-between;align-items:center}.brand{font-weight:900;letter-spacing:3px;color:var(--gold);font-size:24px}.lang button,.nav button{background:#183554;border:1px solid #345574;color:#fff;border-radius:12px;padding:9px 12px}
+h1{text-align:center;font-size:14px;letter-spacing:3px;color:var(--muted);margin:28px 0 6px}.balance{text-align:center;font-size:38px;font-weight:800;color:var(--gold2);font-variant-numeric:tabular-nums}
+.coin-wrap{display:flex;justify-content:center;margin:24px auto}.coin{width:210px;height:210px;border-radius:50%;border:8px solid #f6d982;background:radial-gradient(circle at 35% 28%,#fff4c1,#e9b943 40%,#94600d 78%,#f7d77a);box-shadow:0 0 35px #d8a83c88,inset 0 0 0 5px #fff4b8;display:grid;place-items:center;color:#583700;font-size:78px;font-weight:1000;cursor:pointer;user-select:none;transition:transform .08s}
+.coin:active{transform:scale(.94)}.hint{text-align:center;color:var(--muted);font-size:13px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}.card{background:#102746cc;border:1px solid #29496a;border-radius:16px;padding:14px;text-align:center}.card small{display:block;color:var(--muted);margin-bottom:6px}.card b{font-size:20px;color:var(--gold2)}
+.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}.nav button{padding:13px 5px;font-size:12px}.notice{margin-top:18px;color:#aab8ca;font-size:11px;line-height:1.5;text-align:center}
+</style></head>
+<body><main>
+<div class="top"><div class="brand">GOLDIX</div><div class="lang"><button id="lang">EN / RU</button></div></div>
+<h1 id="tag">TAP • COLLECT • PLAY</h1><div class="balance" id="balance">0</div>
+<div class="coin-wrap"><button class="coin" id="tap" aria-label="Tap coin">G</button></div>
+<div class="hint" id="hint">Tap the coin to collect demo coins</div>
+<div class="stats"><div class="card"><small id="lblTaps">Taps</small><b id="taps">0</b></div><div class="card"><small id="lblRate">Coins per tap</small><b>+1</b></div></div>
+<div class="nav"><button id="shop">🛍️ <span id="shopTxt">Shop</span></button><button id="profile">👤 <span id="profileTxt">Profile</span></button><button id="help">❔ <span id="helpTxt">Help</span></button></div>
+<div class="notice" id="notice">Demo only: coins have no cash value and cannot be withdrawn. Progress is stored on this device only.</div>
+</main>
+<script>
+const tg=window.Telegram?.WebApp; if(tg){tg.ready();tg.expand();}
+const translations={
+en:{tag:"TAP • COLLECT • PLAY",hint:"Tap the coin to collect demo coins",taps:"Taps",rate:"Coins per tap",shop:"Shop",profile:"Profile",help:"Help",notice:"Demo only: coins have no cash value and cannot be withdrawn. Progress is stored on this device only.",shopMsg:"The coin shop is not connected yet.",profileMsg:"Your demo profile is stored on this device.",helpMsg:"Tap the gold coin to collect demo coins. This is a prototype."},
+ru:{tag:"НАЖИМАЙ • СОБИРАЙ • ИГРАЙ",hint:"Нажимай на монету, чтобы собирать демо-монеты",taps:"Нажатия",rate:"Монет за нажатие",shop:"Магазин",profile:"Профиль",help:"Помощь",notice:"Демо-версия: монеты не имеют денежной стоимости и не выводятся. Прогресс хранится только на этом устройстве.",shopMsg:"Магазин монет пока не подключён.",profileMsg:"Демо-профиль хранится на этом устройстве.",helpMsg:"Нажимай на золотую монету, чтобы собирать демо-монеты. Это прототип."}
+};
+let lang="en",coins=Number(localStorage.goldixCoins||0),taps=Number(localStorage.goldixTaps||0);
+const $=id=>document.getElementById(id);
+function render(){const t=translations[lang];$("tag").textContent=t.tag;$("hint").textContent=t.hint;$("lblTaps").textContent=t.taps;$("lblRate").textContent=t.rate;$("shopTxt").textContent=t.shop;$("profileTxt").textContent=t.profile;$("helpTxt").textContent=t.help;$("notice").textContent=t.notice;$("balance").textContent=coins.toLocaleString();$("taps").textContent=taps;}
+$("tap").addEventListener("click",()=>{coins++;taps++;localStorage.goldixCoins=coins;localStorage.goldixTaps=taps;render();});
+$("lang").addEventListener("click",()=>{lang=lang==="en"?"ru":"en";render();});
+$("shop").addEventListener("click",()=>alert(translations[lang].shopMsg));
+$("profile").addEventListener("click",()=>alert(translations[lang].profileMsg));
+$("help").addEventListener("click",()=>alert(translations[lang].helpMsg));
+render();
+</script></body></html>
